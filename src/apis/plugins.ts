@@ -56,7 +56,7 @@ export const getPluginsListWithSchemaQueryOptions = (
           const data = Object.entries(v.data);
           const names = [];
           for (const [name, config] of data) {
-            if (config[schema]) {
+            if (config && typeof config === 'object' && config[schema]) {
               names.push(name);
             }
           }
